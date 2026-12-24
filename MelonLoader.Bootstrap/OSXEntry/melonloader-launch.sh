@@ -106,12 +106,19 @@ shopt -u nullglob
 if [ ${#APPS[@]} -ne 1 ]; then
     echo "melonloader-launch: expected exactly one .app bundle in $SCRIPT_DIR, found ${#APPS[@]}; launching without MelonLoader" >&2
     exec "$@"
+    # Only reached when there was no command to run.
+    exit 1
 fi
 APP="${APPS[0]}"
 
 # Resolve the game binary via CFBundleExecutable.
 BINARY_NAME=$(/usr/libexec/PlistBuddy -c "Print CFBundleExecutable" "$APP/Contents/Info.plist" 2>/dev/null || true)
 BINARY="$APP/Contents/MacOS/$BINARY_NAME"
+
+# Run from Terminal with no arguments: start the game next to this script.
+if [ $# -eq 0 ]; then
+    set -- "$BINARY"
+fi
 
 if [ -z "$BINARY_NAME" ] || [ ! -x "$BINARY" ] || [ ! -f "$BOOTSTRAP_PATH" ]; then
     echo "melonloader-launch: missing binary ($BINARY) or bootstrap dylib ($BOOTSTRAP_PATH); launching without MelonLoader" >&2
