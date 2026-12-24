@@ -166,7 +166,7 @@ if [ -n "$LAUNCH_ARCH" ]; then
     exec /usr/bin/arch "-$LAUNCH_ARCH" \
         -e "DYLD_INSERT_LIBRARIES=$DYLD_INSERT_LIBRARIES" \
         -e "DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH" \
-        -e "DOTNET_TieredCompilation=0"
+        -e "DOTNET_TieredCompilation=0" \
         "$@"
 else
     exec "$@"
